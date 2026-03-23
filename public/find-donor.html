@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Donor - SavaLife</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">SavaLife</a>
+        <div class="nav-links" id="nav-right"></div>
+    </nav>
+
+    <div class="container">
+        <h1>Find Blood Donors</h1>
+        <p class="mb-1" style="color: var(--text-muted)">Search the directory for active donors matching your blood type requirements.</p>
+
+        <div class="card mb-1">
+            <form id="searchForm" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Blood Group</label>
+                    <select name="blood_group" class="form-control">
+                        <option value="">Any</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>City / Location</label>
+                    <input type="text" name="city" class="form-control" placeholder="e.g. New York">
+                </div>
+                <button type="submit" class="btn btn-primary" style="padding: 0.8rem 1.5rem;">Search</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donor Name</th>
+                            <th>Blood Group</th>
+                            <th>City</th>
+                            <th>Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donorsTable">
+                        <tr><td colspan="4" class="text-center">Enter search criteria above or submit to see all.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const auth = checkAuth();
+            if (!auth.isAuthenticated) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            // Initial load
+            searchDonors();
+            
+            document.getElementById('searchForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                searchDonors();
+            });
+        });
+
+        async function searchDonors() {
+            const form = document.getElementById('searchForm');
+            const data = new FormData(form);
+            const bg = data.get('blood_group');
+            const city = data.get('city');
+
+            let query = [];
+            if (bg) query.push(`blood_group=${encodeURIComponent(bg)}`);
+            if (city) query.push(`city=${encodeURIComponent(city)}`);
+            const queryString = query.length ? `?${query.join('&')}` : '';
+
+            try {
+                const donors = await fetchApi(`/donors${queryString}`);
+                const tbody = document.getElementById('donorsTable');
+                
+                if (donors.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="text-center">No donors found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = donors.map(d => `
+                    <tr>
+                        <td>${d.name}</td>
+                        <td><span class="badge" style="background:var(--primary-red);color:white">${d.blood_group}</span></td>
+                        <td>${d.city}</td>
+                        <td>${d.phone}</td>
+                    </tr>
+                `).join('');
+                
+            } catch (err) {
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>

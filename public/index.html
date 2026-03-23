@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SavaLife - Blood Donation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+            padding: 0 5%;
+        }
+        .hero-text {
+            max-width: 50%;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 span {
+            color: var(--primary-red);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        .hero-image {
+            width: 45%;
+            position: relative;
+        }
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-red);
+            filter: blur(100px);
+            opacity: 0.2;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        .stats-banner {
+            background-color: var(--panel-bg);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 3rem 5%;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+        .stat-item p {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .blood-groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .bg-drop {
+            background: rgba(230, 57, 70, 0.1);
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            border-radius: 50% 50% 10% 50%;
+            transform: rotate(45deg);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.3s;
+        }
+        .bg-drop span {
+            transform: rotate(-45deg);
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary-red);
+        }
+        .bg-drop:hover {
+            background: var(--primary-red);
+            box-shadow: 0 0 20px rgba(230, 57, 70, 0.4);
+            transform: scale(1.1) rotate(45deg);
+        }
+        .bg-drop:hover span {
+            color: #fff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 3rem 1rem;
+                min-height: auto;
+            }
+            .hero-text {
+                max-width: 100%;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-image {
+                width: 80%;
+                margin-top: 2rem;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .stats-banner {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">SavaLife</a>
+        <div class="nav-links" id="nav-right">
+            <!-- Injected by api.js -->
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Donate Blood,<br>Save <span>Lives</span> Today.</h1>
+            <p>Your blood can give someone another chance at life. Join our community of everyday heroes, manage your appointments, and track real-time inventory.</p>
+            <div class="hero-buttons">
+                <a href="/register.html" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Become a Donor</a>
+                <a href="/request-blood.html" class="btn btn-secondary" style="padding: 1rem 2rem; font-size: 1.1rem;">Request Blood</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+                <path fill="#e63946" d="M42.7,-73.4C55.9,-65.8,67.6,-54.6,76.5,-41.3C85.4,-28,91.5,-14,89.5,-1.1C87.5,11.8,77.4,23.6,67.8,34.4C58.2,45.2,49.1,55,37.6,63.1C26.1,71.2,12.2,77.6,-1.2,79.6C-14.6,81.6,-29.2,79.2,-41.8,71.8C-54.4,64.4,-65,52,-73.2,38.3C-81.4,24.6,-87.2,9.6,-85.4,-4.4C-83.6,-18.4,-74.2,-31.4,-63.3,-41.9C-52.4,-52.4,-40,-60.4,-27,-68.2C-14,-76,-0.6,-83.6,14.6,-81.4C29.8,-79.2,42.7,-73.4,42.7,-73.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="stats-banner">
+        <div class="stat-item">
+            <h3 id="stat-donors">0</h3>
+            <p>Registered Donors</p>
+        </div>
+        <div class="stat-item">
+            <h3 id="stat-donations">0</h3>
+            <p>Lives Impacted</p>
+        </div>
+        <div class="stat-item">
+            <h3 id="stat-inventory">0</h3>
+            <p>Units in Stock</p>
+        </div>
+    </div>
+
+    <div class="container text-center mt-2 mb-1">
+        <h2>Currently Accepting All Blood Types</h2>
+        <div class="blood-groups-grid">
+            <div class="bg-drop"><span>A+</span></div>
+            <div class="bg-drop"><span>A-</span></div>
+            <div class="bg-drop"><span>B+</span></div>
+            <div class="bg-drop"><span>B-</span></div>
+            <div class="bg-drop"><span>AB+</span></div>
+            <div class="bg-drop"><span>AB-</span></div>
+            <div class="bg-drop"><span>O+</span></div>
+            <div class="bg-drop"><span>O-</span></div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script>
+        // Optional: Pre-fetch stats if admin route is unprotected or via a public stats route.
+        // Wait, stats are admin only in backend, so we will mock them for the landing page or just leave them 0.
+        // In a real app we'd have a public stats endpoint. I'll mock animation for showcase.
+        function animateValue(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            if(!obj) return;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + "+";
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Mocking public stats
+        setTimeout(() => {
+            animateValue("stat-donors", 0, 1250, 2000);
+            animateValue("stat-donations", 0, 8400, 2500);
+            animateValue("stat-inventory", 0, 312, 1500);
+        }, 500);
+    </script>
+</body>
+</html>

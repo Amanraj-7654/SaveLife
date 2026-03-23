@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood - SavaLife</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .req-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .req-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">SavaLife</a>
+        <div class="nav-links" id="nav-right"></div>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <h1 class="text-center">Request Blood Units</h1>
+        <p class="text-center mb-1" style="color: var(--text-muted)">Submit a formal request for blood. It will be reviewed by the admin.</p>
+
+        <div class="card">
+            <form id="requestForm">
+                <div class="req-grid">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" name="patient_name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hospital / Clinic Name</label>
+                        <input type="text" name="hospital_name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Group Required</label>
+                        <select name="blood_group" class="form-control" required>
+                            <option value="">Select Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Units Needed</label>
+                        <input type="number" name="units_needed" class="form-control" min="1" max="20" value="1" required>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Urgency Level</label>
+                        <select name="urgency" class="form-control" required>
+                            <option value="normal">Normal (2-3 Days)</option>
+                            <option value="urgent">Urgent (24 Hours)</option>
+                            <option value="critical">Critical (Immediate)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary mt-2" style="width: 100%; font-size:1.1rem; padding: 1rem;">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const auth = checkAuth();
+            if (!auth.isAuthenticated) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            const form = document.getElementById('requestForm');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                btn.disabled = true;
+                btn.textContent = 'Submitting...';
+
+                const data = Object.fromEntries(new FormData(form));
+
+                try {
+                    await fetchApi('/requests', {
+                        method: 'POST',
+                        body: JSON.stringify(data)
+                    });
+                    showToast('Request submitted successfully!');
+                    setTimeout(() => {
+                        window.location.href = '/donor-dashboard.html';
+                    }, 1500);
+                } catch (err) {
+                    btn.disabled = false;
+                    btn.textContent = 'Submit Request';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Inventory - SavaLife</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .inv-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .inv-card .bg-label {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+        .inv-card .units {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        .admin-controls {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">SavaLife</a>
+        <div class="nav-links" id="nav-right"></div>
+    </nav>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1>Real-Time Blood Inventory</h1>
+                <p style="color: var(--text-muted)">Current available stock of all blood groups</p>
+            </div>
+            <a href="/request-blood.html" class="btn btn-primary">Request Blood</a>
+        </div>
+
+        <div class="inventory-grid" id="inventoryContainer">
+            <h3 class="text-center" style="grid-column: 1 / -1;">Loading Inventory...</h3>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/inventory.js"></script>
+</body>
+</html>
